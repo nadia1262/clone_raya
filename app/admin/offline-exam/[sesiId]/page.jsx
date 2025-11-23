@@ -92,9 +92,7 @@ export default function PlottingPage() {
     const toPlot = availableGrup.flatMap(g => g.asesi).filter(a => selectedAvailable.has(a.id))
     
     if (toPlot.length > sisaKapasitas) {
-      // --- (PERUBAHAN 5: Ganti alert) ---
       setInfoDialog({ open: true, title: "Kapasitas Penuh", message: `Kapasitas tidak cukup! Anda mencoba memasukkan ${toPlot.length} asesi, tapi sisa kapasitas hanya ${sisaKapasitas}.` })
-      // --- (Batas Perubahan 5) ---
       return
     }
     

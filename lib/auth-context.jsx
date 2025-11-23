@@ -12,34 +12,28 @@ import { mockLoginSSO } from "./api-mock"
 const AuthContext = createContext(undefined)
 
 export function AuthProvider({ children }) {
-  // 2. Ubah loading awal jadi true
   const [authState, setAuthState] = useState({
     user: null,
     isLoggedIn: false,
-    loading: true, // <-- Penting: ubah jadi true
+    loading: true, 
     error: null,
   })
 
-  // 3. Tambahkan useEffect ini untuk membaca localStorage
   useEffect(() => {
     try {
-      // Cek "kantong ajaib" (localStorage)
       const savedUser = localStorage.getItem("authUser");
       if (savedUser) {
-        // Jika ada, set user-nya dan bilang selesai loading
         const user = JSON.parse(savedUser);
         setAuthState({
           user: user,
           isLoggedIn: true,
-          loading: false, // <- Selesai loading
+          loading: false, 
           error: null,
         });
       } else {
-        // Jika tidak ada, bilang selesai loading
         setAuthState((prev) => ({ ...prev, loading: false }));
       }
     } catch (err) {
-      // Jika datanya rusak (JSON error), anggap logout
       setAuthState({
         user: null,
         isLoggedIn: false,
@@ -48,7 +42,7 @@ export function AuthProvider({ children }) {
       });
       localStorage.removeItem("authUser");
     }
-  }, []); // <-- Dependensi kosong artinya "jalan sekali saja saat app load"
+  }, []); 
 
   const login = useCallback(async (email, nama) => {
     setAuthState((prev) => ({ ...prev, loading: true, error: null }))

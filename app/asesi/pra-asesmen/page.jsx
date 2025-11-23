@@ -63,21 +63,17 @@ export default function PraAsesmenPage() {
     const { id, value } = e.target
     let newValue = value;
 
-    // --- PERBAIKAN: Filter hanya angka untuk telepon ---
     if (id === 'telepon') {
       newValue = value.replace(/[^0-9]/g, '');
     }
-    // --- Batas Perbaikan ---
 
     setFormData(prev => ({ ...prev, [id]: newValue }))
   }
 
-  // --- (PERUBAHAN 2: handleSubmit diubah untuk memicu konfirmasi) ---
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setErrorDialog({ open: false, message: "" }) // Reset error setiap kali submit
+    setErrorDialog({ open: false, message: "" })
 
-    // --- Validasi Tanggal Lahir ---
     const today = new Date();
     today.setHours(0, 0, 0, 0); 
     
@@ -86,7 +82,6 @@ export default function PraAsesmenPage() {
       return;
     }
     
-    // Parsing tanggal secara manual untuk perbandingan timezone lokal yang aman
     const [year, month, day] = formData.tanggalLahir.split('-').map(Number);
     const selectedDate = new Date(year, month - 1, day); 
     
@@ -94,18 +89,14 @@ export default function PraAsesmenPage() {
       setErrorDialog({ open: true, message: "Tanggal Lahir tidak boleh lebih dari hari ini." });
       return;
     }
-    // --- Batas Validasi Tanggal ---
 
     if (!foto || !ktp) {
       setErrorDialog({ open: true, message: "Harap unggah Foto Diri dan KTP." });
       return
     }
 
-    // --- Pemicu Konfirmasi ---
-    // Jika semua validasi lolos, tampilkan dialog konfirmasi
     setShowConfirmDialog(true);
   }
-  // --- (Batas Perubahan 2) ---
 
   // --- (PERUBAHAN 3: Fungsi baru untuk eksekusi submit) ---
   const executeSubmit = async () => {
